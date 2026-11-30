@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import json
-import pytest
 from types import SimpleNamespace
+
+import pytest
 
 from runtime_cohesion import guided_exploration as guided
 from runtime_cohesion.salience_control import (
@@ -258,8 +259,6 @@ def test_evaluator_boolean_fields_do_not_accept_integer_truthiness():
     assert result.reason == "invalid_evaluator_output"
 
 
-
-import pytest
 def test_guided_exploration_is_available_as_explicit_submodule():
     from runtime_cohesion.guided_exploration import run_guided_exploration
 
