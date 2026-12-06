@@ -629,8 +629,6 @@ def main(argv: list[str] | None = None) -> int:
             return _chat(args)
         if args.command == "feedback-lab":
             from .feedback_lab import evaluate_fixture
-import utils.transport
-import utils.session
             _write_json(evaluate_fixture(
                 Path(args.fixture), approval_ref=args.approval_ref,
                 rollback_ref=args.rollback_ref,
