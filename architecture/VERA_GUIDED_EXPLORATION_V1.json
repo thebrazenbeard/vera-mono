@@ -1,0 +1,55 @@
+{
+  "schema": "VERA_GUIDED_EXPLORATION_V1",
+  "status": "SOURCE_INTEGRATION_CANDIDATE",
+  "owner": "runtime_cohesion.guided_exploration",
+  "upstream_selection": "runtime_cohesion.salience_control.select_salient_target",
+  "sequence": [
+    "HOST_FIXED_SALIENCE_SELECTION",
+    "TOPIC_PROFILE_BINDING",
+    "INJECTED_GENERATION",
+    "COMPLETION_CHECK",
+    "INJECTED_SECOND_MODEL_EVALUATION",
+    "STRICT_EVALUATOR_SCHEMA_VALIDATION",
+    "ADVISORY_CANDIDATE_RESULT"
+  ],
+  "generation": {
+    "maximum_response_characters": 16000,
+    "acceptance_requires_done_reason": "stop",
+    "host_controls_model_and_transport": true,
+    "model_identity_attested": false
+  },
+  "evaluation": {
+    "maximum_json_characters": 8000,
+    "required_keys": [
+      "verdict",
+      "rationale",
+      "avenue1",
+      "avenue2",
+      "avenue3",
+      "first_experiment"
+    ],
+    "section_fields_must_be_booleans": true,
+    "minimum_supported_sections": 3,
+    "evaluator_is_independent_review": false,
+    "evaluator_output_is_authority": false
+  },
+  "hard_non_equivalences": [
+    "MOTIVATION != CONSENT",
+    "SALIENCE_SELECTION != ACTION_AUTHORITY",
+    "SECOND_MODEL_ADVISORY != INDEPENDENT_REVIEW",
+    "LEXICAL_OR_MODEL_JUDGE_PASS != SEMANTIC_UNDERSTANDING",
+    "SOURCE != INSTALLATION",
+    "INSTALLATION != CURRENT_ROUTE",
+    "CURRENT_ROUTE != RUNTIME_CONSUMPTION",
+    "RUNTIME_CONSUMPTION != BEHAVIORAL_QUALIFICATION"
+  ],
+  "effects": {
+    "network_io_in_module": false,
+    "persistence": "NONE",
+    "memory_admission": "NONE",
+    "external_effects": "NONE",
+    "execution_authority": "NONE"
+  },
+  "runtime_dependency_on_external_mesocrct": false,
+  "claim_ceiling": "SOURCE_AND_LOCAL_INJECTED_PROBE_ONLY_NOT_RUNTIME_INTEGRATION_NOT_BEHAVIORAL_QUALIFICATION"
+}
